@@ -1,3 +1,4 @@
+// models/employee.ts
 import mongoose from "mongoose";
 import { Schema } from "mongoose";
 
@@ -13,10 +14,17 @@ const employeeSchema = new Schema({
   bankBranch: { type: String },
   bankIfsc: { type: String },
   accountNumber: { type: String },
-  createdAt: {type: Date, default: Date.now},
-  updatedAt: {type: Date, default: Date.now},
-})
+  
+  // ⭐ NEW: Shift assignment
+  shiftId: { 
+    type: Schema.Types.ObjectId, 
+    ref: "Shift", 
+    required: true 
+  },
+  
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now },
+});
 
 const Employee = mongoose.model("Employee", employeeSchema);
-
 export default Employee;

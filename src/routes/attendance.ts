@@ -7,7 +7,8 @@ import {
   getEmployeeAttendance,
   markAttendance,
   getAllEmployeesAttendance,
-  getAttendanceStatistics
+  getAttendanceStatistics,
+  getTodayAttendanceDetails
 } from "../controllers/attendanceController.ts"
 
 const router = express.Router()
@@ -21,5 +22,6 @@ router.get("/employee/:userId", authMiddleWare, getEmployeeAttendance);
 router.post("/mark", authMiddleWare, markAttendance); // Manual attendance marking
 router.get("/all", authMiddleWare, getAllEmployeesAttendance); // Get all employees attendance
 router.get("/statistics", authMiddleWare, getAttendanceStatistics); // Get attendance statistics
+router.get("/today-attendance", authMiddleWare, getTodayAttendanceDetails); // Get today's attendance details
 
 export default router

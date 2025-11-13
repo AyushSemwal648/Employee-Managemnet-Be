@@ -13,6 +13,7 @@ import leaveRouter from "./routes/leave.ts"
 import settingRouter from "./routes/setting.ts"
 import dashboardRouter from "./routes/dashboard.ts"
 import attendanceRouter from "./routes/attendance.ts"
+import shiftRoutes from "./routes/shifts.ts"
 
 const app = express()
 const port = process.env.PORT
@@ -32,7 +33,7 @@ async function startServer() {
     app.use('/api/setting',settingRouter)
     app.use('/api/dashboard', dashboardRouter)
     app.use('/api/attendance',attendanceRouter)
-    
+    app.use('/api/shifts', shiftRoutes);
 
     
     
